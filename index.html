@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SME Tech CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f6f8;
+        --ink: #1d2433;
+        --muted: #5e6780;
+        --line: #d9dee8;
+        --card: #ffffff;
+        --accent: #d94841;
+        --header: #4a4a97;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 0% 0%, #ffe4db 0%, transparent 26%),
+          radial-gradient(circle at 100% 0%, #e0f6ff 0%, transparent 24%),
+          var(--bg);
+      }
+
+      .page {
+        width: 100%;
+        max-width: none;
+        margin: 0 auto;
+        padding: 12px 12px 24px;
+      }
+
+      .header {
+        background: linear-gradient(130deg, #fff5ef, #ffffff 40%, #f2fbff);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(2rem, 4.5vw, 2.8rem);
+        line-height: 1;
+      }
+
+      .sub {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .panel {
+        margin-top: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+      }
+
+      .auth-wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+      }
+
+      .auth-card {
+        width: min(480px, 96vw);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      }
+
+      .auth-grid {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        border: 1px solid #dde3ef;
+        border-radius: 9px;
+        padding: 9px 10px;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .btn-ghost {
+        background: #eef2ff;
+        color: #1e3a8a;
+      }
+
+      .auth-error {
+        color: #b91c1c;
+        font-size: 13px;
+        min-height: 18px;
+      }
+
+      .demo-note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        font-size: 12px;
+        border-radius: 999px;
+        padding: 4px 9px;
+        font-weight: 700;
+        background: #e0f2fe;
+        color: #075985;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filters {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        border: 1px solid #dbe2f0;
+        background: #fff;
+        color: #334155;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .filter-btn.active {
+        background: #e8f0ff;
+        border-color: #b8ccff;
+        color: #1d4ed8;
+      }
+
+      .admin-tools {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .import-status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .admin-sales {
+        margin-top: 12px;
+        border: 1px solid #e3e8f3;
+        border-radius: 12px;
+        padding: 10px;
+        background: #fbfcff;
+      }
+
+      .admin-sales h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+
+      .screen-actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+
+      .admin-sales-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: auto;
+        min-width: 0;
+      }
+
+      .admin-sales-table th,
+      .admin-sales-table td {
+        border-bottom: 1px solid #e9edf5;
+        padding: 6px;
+        font-size: 12px;
+        vertical-align: middle;
+      }
+
+      .admin-sales-table th {
+        position: static;
+        background: #eef3ff;
+        color: #1d2b5b;
+        text-transform: none;
+        white-space: nowrap;
+      }
+
+      .admin-sales-table th:nth-child(1),
+      .admin-sales-table td:nth-child(1) {
+        width: 290px !important;
+        min-width: 290px;
+      }
+
+      .admin-sales-table th:nth-child(2),
+      .admin-sales-table td:nth-child(2) {
+        width: 240px !important;
+        min-width: 240px;
+      }
+
+      .admin-sales-table th:nth-child(5),
+      .admin-sales-table td:nth-child(5) {
+        width: auto !important;
+      }
+
+      .admin-sales-table td {
+        overflow-wrap: normal;
+      }
+
+      .admin-sales-table .cell-input {
+        min-width: 220px;
+      }
+
+      .tab-btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        background: #eef2ff;
+        color: #1e3a8a;
+      }
+
+      .tab-btn.active {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .table-title {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+      }
+
+      .table-wrap {
+        overflow: visible;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 100%;
+        table-layout: fixed;
+      }
+
+      table.hide-zone th:nth-child(4),
+      table.hide-zone td:nth-child(4) {
+        display: none;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #edf0f6;
+        padding: 4px;
+        text-align: left;
+        vertical-align: middle;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        background: var(--header);
+        z-index: 1;
+        color: #fff;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+
+      th:nth-child(1),
+      td:nth-child(1) {
+        width: 56px;
+        white-space: nowrap;
+      }
+
+      th:nth-child(5),
+      td:nth-child(5) {
+        width: 170px;
+      }
+
+      .cell-input,
+      .cell-date,
+      .cell-select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #dde3ef;
+        border-radius: 8px;
+        padding: 5px 6px;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .cell-textarea {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        max-height: 180px;
+        border: 1px solid #dde3ef;
+        border-radius: 8px;
+        padding: 6px 7px;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+        resize: none;
+        line-height: 1.35;
+        overflow: hidden;
+      }
+
+      .zone-text {
+        min-height: 42px;
+      }
+
+      .service-text {
+        min-height: 42px;
+      }
+
+      .notes-text {
+        min-height: 56px;
+      }
+
+      .followup-text {
+        min-height: 56px;
+      }
+
+      .cell-select {
+        border-radius: 999px;
+        font-weight: 700;
+      }
+
+      .phone-cell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .phone-cell .cell-input {
+        min-width: 0;
+      }
+
+      .call-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 5px 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 11px;
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #86efac;
+        white-space: nowrap;
+      }
+
+      .call-link.disabled {
+        background: #f3f4f6;
+        color: #6b7280;
+        border-color: #e5e7eb;
+        pointer-events: none;
+      }
+
+      .delete-btn {
+        border: 1px solid #fecaca;
+        background: #fee2e2;
+        color: #991b1b;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .assignee-view {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .self-assign-btn {
+        border: 1px solid #bfdbfe;
+        background: #dbeafe;
+        color: #1e40af;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .withdraw-btn {
+        border: 1px solid #fecaca;
+        background: #fff1f2;
+        color: #9f1239;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .empty {
+        padding: 14px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .buttons {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .table-wrap {
+          overflow: visible;
+          border: 0;
+          background: transparent;
+        }
+
+        table {
+          min-width: 100%;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody {
+          display: grid;
+          gap: 10px;
+        }
+
+        tr {
+          display: block;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          background: #fff;
+          padding: 8px;
+        }
+
+        td {
+          display: grid;
+          grid-template-columns: 110px minmax(0, 1fr);
+          gap: 8px;
+          align-items: center;
+          border-bottom: 1px dashed #e7ebf2;
+          padding: 6px 4px;
+        }
+
+        td:last-child {
+          border-bottom: 0;
+        }
+
+        td::before {
+          content: attr(data-label);
+          color: var(--muted);
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+        }
+
+        .cell-input,
+        .cell-date,
+        .cell-select {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="auth-wrap" id="authWrap">
+      <div class="auth-card">
+        <h1>SME Tech CRM Login</h1>
+        <p class="sub">Login as admin or sales rep.</p>
+        <form id="loginForm" class="auth-grid">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input id="password" type="password" required />
+          </div>
+          <button class="btn-primary" type="submit">Login</button>
+          <p class="auth-error" id="authError"></p>
+        </form>
+        <p class="demo-note">Credentials are managed by admin setup and synced to DynamoDB deployment.</p>
+      </div>
+    </section>
+
+    <main class="page hidden" id="appWrap">
+      <section class="header">
+        <div class="top-bar">
+          <div>
+            <h1>SME Tech CRM</h1>
+            <p class="sub">Select section and update each lead using dropdown statuses.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="badge" id="userBadge"></span>
+            <button class="btn-ghost" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="crmControlsPanel">
+        <div class="buttons" id="sectionButtons"></div>
+        <div class="filters" id="leadFilters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="new" type="button">New</button>
+          <button class="filter-btn" data-filter="withdrawn" type="button">Withdrawn</button>
+          <button class="filter-btn" data-filter="my" type="button">My Leads</button>
+        </div>
+        <div class="admin-tools hidden" id="adminTools">
+          <button class="btn-primary" id="addLeadBtn" type="button">Add Lead (Upload CSV)</button>
+          <button class="btn-ghost" id="openSalesScreenBtn" type="button">Sales Statistics Screen</button>
+          <input id="csvUploadInput" type="file" accept=".csv,text/csv" class="hidden" />
+          <span class="import-status" id="importStatus"></span>
+        </div>
+      </section>
+
+      <section class="panel" id="crmTablePanel">
+        <h2 class="table-title" id="tableTitle">-</h2>
+        <div class="table-wrap">
+          <table id="crmTable">
+            <thead>
+              <tr>
+                <th>SL NO</th>
+                <th>DATE</th>
+                <th>CUSTOMER NAME</th>
+                <th>ZONE</th>
+                <th>CUSTOMER NUMBER</th>
+                <th>ASSIGNEE</th>
+                <th>LANGAGE</th>
+                <th>CALL STATUS</th>
+                <th>LEAD STATUS</th>
+                <th>SERVICE</th>
+                <th>NOTES</th>
+                <th>PROPOSAL STATUS</th>
+                <th>NEXT FOLLOW UP DATE</th>
+                <th>FOLLOWUP STATUS</th>
+                <th>FOLLOW UP NOTE</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div class="empty" id="emptyState" hidden>No entries in this section.</div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="adminSalesScreen">
+        <div class="screen-actions">
+          <button class="btn-ghost" id="backToCrmBtn" type="button">Back to CRM</button>
+        </div>
+        <div class="admin-sales" id="adminSalesPanel">
+          <h3>Sales Names and Statistics</h3>
+          <table class="admin-sales-table">
+            <thead>
+              <tr>
+                <th>Sales Email</th>
+                <th>Name</th>
+                <th>Total Assigned</th>
+                <th>New</th>
+                <th>Followup</th>
+                <th>Converted</th>
+                <th>Withdrawn/Rejected</th>
+              </tr>
+            </thead>
+            <tbody id="adminSalesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const CRM_API_URL = "/api/crm-proxy";
+      const SESSION_KEY = "smetech_sales_crm_session_v2";
+
+      const sections = ["scrapmate-zone", "smetech-marketing", "scrapmate-marketplace"];
+      const sectionRows = Object.fromEntries(sections.map((s) => [s, []]));
+
+      const OPTIONS = {
+        assignee: [
+          "",
+          "Unassigned",
+          ...Array.from({ length: 10 }, (_, i) => `sales${i + 1}@smetechcrm.com`)
+        ],
+        zone: [
+          "",
+          ...Array.from({ length: 50 }, (_, i) => `Zone ${i + 1}`)
+        ],
+        langage: [
+          "",
+          "Unknown",
+          "Hindi",
+          "English",
+          "Malayalam",
+          "Tamil",
+          "Telugu",
+          "Kannada",
+          "Marathi",
+          "Bengali",
+          "Gujarati",
+          "Punjabi",
+          "Odia",
+          "Urdu",
+          "Assamese"
+        ],
+        callStatus: [
+          "Not answering",
+          "CONNECTED",
+          "NOT AVAILABLE / INVALID",
+          "CONNECTED ON WHATSAPP",
+          "SWITCH OFF",
+          "no response",
+          "Not interested",
+          "Rejected"
+        ],
+        leadStatus: [
+          "NEW",
+          "WITHDRAWN",
+          "BUSY / CALL LATER",
+          "FOLLOWUP REQUIRED",
+          "CONVERTED",
+          "REJECTED",
+          "POSITIVE RESPONSE",
+          "Junk",
+          "Not Eligible",
+          "DECISION PENDING"
+        ],
+        proposalStatus: ["", "PROPOSAL SENT", "PROPOSAL PENDING", "PROPOSAL SENT,NO RESPONSE", "PROPOSAL REJECTED"],
+        followupStatus: [
+          "No answer",
+          "DECISION PENDING",
+          "REJECTED",
+          "CONVERTED",
+          "FUTURE CUSTOMER",
+          "No. not available",
+          "No response",
+          "Connected"
+        ]
+      };
+
+      const COLORS = {
+        Unknown: { bg: "#e5e7eb", fg: "#111827" },
+        Hindi: { bg: "#e0f2fe", fg: "#075985" },
+        English: { bg: "#fef3c7", fg: "#92400e" },
+        Malayalam: { bg: "#dcfce7", fg: "#166534" },
+        Tamil: { bg: "#ede9fe", fg: "#5b21b6" },
+        Telugu: { bg: "#fee2e2", fg: "#991b1b" },
+        Kannada: { bg: "#ffedd5", fg: "#9a3412" },
+        Marathi: { bg: "#dbeafe", fg: "#1e3a8a" },
+        Bengali: { bg: "#fce7f3", fg: "#9d174d" },
+        Gujarati: { bg: "#cffafe", fg: "#155e75" },
+        Punjabi: { bg: "#ede9fe", fg: "#6d28d9" },
+        Odia: { bg: "#fef9c3", fg: "#854d0e" },
+        Urdu: { bg: "#e0e7ff", fg: "#3730a3" },
+        Assamese: { bg: "#ecfccb", fg: "#3f6212" },
+        NEW: { bg: "#dbeafe", fg: "#1e3a8a" },
+        WITHDRAWN: { bg: "#fee2e2", fg: "#991b1b" },
+        "Not answering": { bg: "#8a4f07", fg: "#fff" },
+        CONNECTED: { bg: "#1f7a45", fg: "#fff" },
+        "NOT AVAILABLE / INVALID": { bg: "#3f3f46", fg: "#fff" },
+        "CONNECTED ON WHATSAPP": { bg: "#1d4f9f", fg: "#fff" },
+        "SWITCH OFF": { bg: "#fee2e2", fg: "#b91c1c" },
+        "no response": { bg: "#ef4444", fg: "#fff" },
+        "Not interested": { bg: "#b91c1c", fg: "#fff" },
+        Rejected: { bg: "#4b5563", fg: "#fff" },
+        "BUSY / CALL LATER": { bg: "#eed3b4", fg: "#7a3f12" },
+        "FOLLOWUP REQUIRED": { bg: "#d6f0cb", fg: "#0f6b34" },
+        CONVERTED: { bg: "#2f855a", fg: "#fff" },
+        REJECTED: { bg: "#444", fg: "#fff" },
+        "POSITIVE RESPONSE": { bg: "#bfdbfe", fg: "#1d4ed8" },
+        Junk: { bg: "#3f3f46", fg: "#fff" },
+        "Not Eligible": { bg: "#b91c1c", fg: "#fff" },
+        "DECISION PENDING": { bg: "#efc190", fg: "#7a3f12" },
+        "PROPOSAL SENT": { bg: "#b8e2b6", fg: "#166534" },
+        "PROPOSAL PENDING": { bg: "#bfdbfe", fg: "#1d4ed8" },
+        "PROPOSAL SENT,NO RESPONSE": { bg: "#f6d1b0", fg: "#8a4f07" },
+        "PROPOSAL REJECTED": { bg: "#d5c3ec", fg: "#6b21a8" },
+        "No answer": { bg: "#b91c1c", fg: "#fff" },
+        "FUTURE CUSTOMER": { bg: "#bae6fd", fg: "#155e75" },
+        "No. not available": { bg: "#8a4f07", fg: "#fff" },
+        "No response": { bg: "#8a4f07", fg: "#fff" },
+        Connected: { bg: "#2f6f87", fg: "#fff" },
+        "": { bg: "#e5e7eb", fg: "#111827" }
+      };
+
+      const authWrap = document.getElementById("authWrap");
+      const appWrap = document.getElementById("appWrap");
+      const loginForm = document.getElementById("loginForm");
+      const authError = document.getElementById("authError");
+      const userBadge = document.getElementById("userBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const sectionButtons = document.getElementById("sectionButtons");
+      const leadFilters = document.getElementById("leadFilters");
+      const adminTools = document.getElementById("adminTools");
+      const addLeadBtn = document.getElementById("addLeadBtn");
+      const openSalesScreenBtn = document.getElementById("openSalesScreenBtn");
+      const backToCrmBtn = document.getElementById("backToCrmBtn");
+      const csvUploadInput = document.getElementById("csvUploadInput");
+      const importStatus = document.getElementById("importStatus");
+      const crmControlsPanel = document.getElementById("crmControlsPanel");
+      const crmTablePanel = document.getElementById("crmTablePanel");
+      const adminSalesScreen = document.getElementById("adminSalesScreen");
+      const adminSalesPanel = document.getElementById("adminSalesPanel");
+      const adminSalesTableBody = document.getElementById("adminSalesTableBody");
+      const tableTitle = document.getElementById("tableTitle");
+      const crmTable = document.getElementById("crmTable");
+      const tableBody = document.getElementById("tableBody");
+      const emptyState = document.getElementById("emptyState");
+
+      let currentSection = "scrapmate-zone";
+      let currentUser = null;
+      let currentFilter = "all";
+      let salesProfiles = {};
+
+      function showCrmScreen() {
+        crmControlsPanel.classList.remove("hidden");
+        crmTablePanel.classList.remove("hidden");
+        adminSalesScreen.classList.add("hidden");
+      }
+
+      function showSalesScreen() {
+        if (!currentUser || currentUser.role !== "admin") return;
+        crmControlsPanel.classList.add("hidden");
+        crmTablePanel.classList.add("hidden");
+        adminSalesScreen.classList.remove("hidden");
+        refreshSalesProfiles().then(() => renderAdminSalesPanel());
+      }
+
+      async function apiRequest(action, payload = {}) {
+        const res = await fetch(CRM_API_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action, ...payload })
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: "Invalid API response" }));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `API error (${res.status})`);
+        }
+        return data;
+      }
+
+      function normalizeEmail(value) {
+        return String(value || "").trim().toLowerCase();
+      }
+
+      function isUnassignedAssignee(value) {
+        const raw = normalizeEmail(value);
+        return raw === "" || raw === "unassigned" || raw === "-";
+      }
+
+      async function refreshSalesProfiles() {
+        try {
+          const data = await apiRequest("listSalesProfiles");
+          salesProfiles = data && data.profiles && typeof data.profiles === "object" ? data.profiles : {};
+        } catch {
+          salesProfiles = salesProfiles || {};
+        }
+      }
+
+      function formatAssigneeLabel(assignee) {
+        const raw = String(assignee || "").trim();
+        if (isUnassignedAssignee(raw)) return "Unassigned";
+        const emailKey = normalizeEmail(raw);
+        const displayName = String(salesProfiles[emailKey] || "").trim();
+        return displayName ? `${displayName} (${raw})` : raw;
+      }
+
+      function getAllKnownSalesEmails() {
+        const emails = new Set();
+        OPTIONS.assignee.forEach((value) => {
+          const norm = normalizeEmail(value);
+          if (!isUnassignedAssignee(norm) && norm.includes("@")) emails.add(norm);
+        });
+        sections.forEach((section) => {
+          (sectionRows[section] || []).forEach((lead) => {
+            const norm = normalizeEmail(lead.assignee);
+            if (!isUnassignedAssignee(norm) && norm.includes("@")) emails.add(norm);
+          });
+        });
+        return [...emails].sort((a, b) => a.localeCompare(b));
+      }
+
+      function computeSalesStats(email) {
+        const stats = { total: 0, newCount: 0, followup: 0, converted: 0, closedOut: 0 };
+        sections.forEach((section) => {
+          (sectionRows[section] || []).forEach((lead) => {
+            if (normalizeEmail(lead.assignee) !== email) return;
+            stats.total += 1;
+            const leadStatus = String(lead.leadStatus || "").trim().toLowerCase();
+            if (leadStatus === "new") stats.newCount += 1;
+            if (leadStatus === "followup required" || leadStatus === "decision pending" || leadStatus === "busy / call later") {
+              stats.followup += 1;
+            }
+            if (leadStatus === "converted") stats.converted += 1;
+            if (leadStatus === "withdrawn" || leadStatus === "rejected") stats.closedOut += 1;
+          });
+        });
+        return stats;
+      }
+
+      function renderAdminSalesPanel() {
+        if (!currentUser || currentUser.role !== "admin") return;
+        const emails = getAllKnownSalesEmails();
+        if (!emails.length) {
+          adminSalesTableBody.innerHTML = '<tr><td colspan="7">No sales users found yet.</td></tr>';
+          return;
+        }
+
+        adminSalesTableBody.innerHTML = emails
+          .map((email) => {
+            const stats = computeSalesStats(email);
+            const name = String(salesProfiles[email] || "").trim();
+            return `
+              <tr>
+                <td>${email}</td>
+                <td><input class="cell-input" data-sales-name-input="${email}" value="${name}" placeholder="Enter name" /></td>
+                <td><strong>${stats.total}</strong></td>
+                <td>${stats.newCount}</td>
+                <td>${stats.followup}</td>
+                <td>${stats.converted}</td>
+                <td>${stats.closedOut}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function themeSelect(select, value) {
+        const c = COLORS[value] || { bg: "#e5e7eb", fg: "#111827" };
+        select.style.background = c.bg;
+        select.style.color = c.fg;
+        select.style.borderColor = c.bg;
+      }
+
+      function textCell(item, field, className = "") {
+        return `<input class="cell-input ${className}" data-id="${item.id}" data-field="${field}" value="${item[field] || ""}" />`;
+      }
+
+      function textareaCell(item, field, className = "") {
+        return `<textarea class="cell-textarea ${className}" data-id="${item.id}" data-field="${field}">${item[field] || ""}</textarea>`;
+      }
+
+      function phoneCell(item) {
+        const raw = item.customerNumber || "";
+        const tel = raw.replace(/[^\d+]/g, "");
+        const disabled = tel ? "" : "disabled";
+        const href = tel ? `tel:${tel}` : "#";
+        return `
+          <div class="phone-cell">
+            <input type="tel" class="cell-input" data-id="${item.id}" data-field="customerNumber" value="${raw}" />
+            <a class="call-link ${disabled}" href="${href}">Call</a>
+          </div>
+        `;
+      }
+
+      function dateCell(item, field) {
+        return `<input type="date" class="cell-date" data-id="${item.id}" data-field="${field}" value="${item[field] || ""}" />`;
+      }
+
+      function selectCell(item, field) {
+        const options = [...(OPTIONS[field] || [])];
+        const currentValue = String(item[field] || "");
+        if (currentValue && !options.includes(currentValue)) {
+          options.push(currentValue);
+        }
+        const opts = options
+          .map((v) => {
+            const label = field === "assignee" ? formatAssigneeLabel(v) : v || "-";
+            return `<option value="${v}" ${item[field] === v ? "selected" : ""}>${label}</option>`;
+          })
+          .join("");
+        return `<select class="cell-select" data-id="${item.id}" data-field="${field}">${opts}</select>`;
+      }
+
+      function assigneeCell(item) {
+        const assignee = String(item.assignee || "").trim();
+        const isUnassigned = isUnassignedAssignee(assignee);
+        const isMine = currentUser && normalizeEmail(assignee) === normalizeEmail(currentUser.email || "");
+
+        if (currentUser && currentUser.role === "admin") {
+          return selectCell(item, "assignee");
+        }
+
+        if (isUnassigned) {
+          return `<div class="assignee-view"><span>Unassigned</span><button type="button" class="self-assign-btn" data-self-assign-id="${item.id}">Assign to me</button></div>`;
+        }
+
+        if (isMine) {
+          return `<div class="assignee-view"><strong>${formatAssigneeLabel(assignee)}</strong><button type="button" class="withdraw-btn" data-withdraw-id="${item.id}">Withdraw</button></div>`;
+        }
+
+        return `<div class="assignee-view"><strong>${formatAssigneeLabel(assignee)}</strong></div>`;
+      }
+
+      function applyLeadFilter(items) {
+        const rows = Array.isArray(items) ? items : [];
+        const visibleRows =
+          currentUser && currentUser.role !== "admin"
+            ? rows.filter((r) => {
+                const assignee = String(r.assignee || "").trim().toLowerCase();
+                const me = String(currentUser.email || "").trim().toLowerCase();
+                return assignee === "" || assignee === "unassigned" || assignee === "-" || assignee === me;
+              })
+            : rows;
+        if (currentFilter === "all") return visibleRows;
+        if (currentFilter === "new") {
+          return visibleRows
+            .filter((r) => {
+              const assignee = String(r.assignee || "").trim().toLowerCase();
+              const isUnassigned = assignee === "" || assignee === "unassigned" || assignee === "-";
+              const leadStatus = String(r.leadStatus || "").trim().toLowerCase();
+              const isWithdrawnLike = leadStatus === "withdrawn" || leadStatus === "rejected";
+              return isUnassigned && !isWithdrawnLike;
+            })
+            .sort((a, b) => {
+              const aUnassigned = ["", "unassigned"].includes(String(a.assignee || "").trim().toLowerCase()) ? 0 : 1;
+              const bUnassigned = ["", "unassigned"].includes(String(b.assignee || "").trim().toLowerCase()) ? 0 : 1;
+              if (aUnassigned !== bUnassigned) return aUnassigned - bUnassigned;
+              return String(a.customerName || "").localeCompare(String(b.customerName || ""));
+            });
+        }
+        if (currentFilter === "withdrawn") {
+          return visibleRows.filter((r) => {
+            const s = String(r.leadStatus || "").trim().toLowerCase();
+            const assignee = String(r.assignee || "").trim().toLowerCase();
+            const isUnassigned = assignee === "" || assignee === "unassigned" || assignee === "-";
+            return isUnassigned && (s === "withdrawn" || s === "rejected");
+          });
+        }
+        if (currentFilter === "my") {
+          if (!currentUser?.email) return [];
+          return visibleRows.filter(
+            (r) => String(r.assignee || "").trim().toLowerCase() === currentUser.email.toLowerCase()
+          );
+        }
+        return visibleRows;
+      }
+
+      function renderRows(items) {
+        tableBody.innerHTML = "";
+        const canDelete = currentUser && currentUser.role === "admin";
+        const filtered = applyLeadFilter(items);
+
+        filtered.forEach((item, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td data-label="SL NO"><strong>${idx + 1}</strong></td>
+            <td data-label="DATE">${dateCell(item, "date")}</td>
+            <td data-label="CUSTOMER NAME">${textCell(item, "customerName")}</td>
+            <td data-label="ZONE">${selectCell(item, "zone")}</td>
+            <td data-label="CUSTOMER NUMBER">${phoneCell(item)}</td>
+            <td data-label="ASSIGNEE">${assigneeCell(item)}</td>
+            <td data-label="LANGAGE">${selectCell(item, "langage")}</td>
+            <td data-label="CALL STATUS">${selectCell(item, "callStatus")}</td>
+            <td data-label="LEAD STATUS">${selectCell(item, "leadStatus")}</td>
+            <td data-label="SERVICE">${textareaCell(item, "service", "service-text")}</td>
+            <td data-label="NOTES">${textareaCell(item, "notes", "notes-text")}</td>
+            <td data-label="PROPOSAL STATUS">${selectCell(item, "proposalStatus")}</td>
+            <td data-label="NEXT FOLLOW UP DATE">${dateCell(item, "nextFollowUpDate")}</td>
+            <td data-label="FOLLOWUP STATUS">${selectCell(item, "followupStatus")}</td>
+            <td data-label="FOLLOW UP NOTE">${textareaCell(item, "followUpNote", "followup-text")}</td>
+            <td data-label="ACTION">${
+              canDelete
+                ? `<button type="button" class="delete-btn" data-delete-id="${item.id}">Delete</button>`
+                : "-"
+            }</td>
+          `;
+          tableBody.appendChild(tr);
+        });
+
+        tableBody.querySelectorAll("textarea.cell-textarea").forEach((ta) => {
+          ta.style.height = "auto";
+          ta.style.height = `${Math.min(ta.scrollHeight, 180)}px`;
+        });
+
+        tableBody.querySelectorAll("select.cell-select").forEach((sel) => {
+          themeSelect(sel, sel.value);
+        });
+
+        emptyState.hidden = filtered.length > 0;
+        if (!emptyState.hidden) {
+          emptyState.textContent =
+            (items?.length || 0) > 0 && currentFilter !== "all"
+              ? `No entries for filter: ${currentFilter}. Switch to All to view all rows.`
+              : "No entries in this section.";
+        }
+      }
+
+      function allowedSections() {
+        if (!currentUser) return [];
+        if (currentUser.role === "admin") return sections;
+        return Array.isArray(currentUser.allowedSections) ? currentUser.allowedSections : [];
+      }
+
+      function renderSectionButtons() {
+        sectionButtons.innerHTML = "";
+        const allowed = allowedSections();
+        allowed.forEach((name) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tab-btn ${name === currentSection ? "active" : ""}`;
+          btn.dataset.section = name;
+          btn.textContent = name;
+          btn.addEventListener("click", () => {
+            renderSection(name);
+          });
+          sectionButtons.appendChild(btn);
+        });
+      }
+
+      function renderFilterButtons() {
+        [...leadFilters.querySelectorAll(".filter-btn")].forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+        });
+      }
+
+      async function renderSection(name) {
+        const allowed = allowedSections();
+        if (!allowed.includes(name)) return;
+        currentSection = name;
+        currentFilter = "all";
+        renderFilterButtons();
+        crmTable.classList.toggle("hide-zone", name !== "scrapmate-zone");
+
+        [...sectionButtons.querySelectorAll(".tab-btn")].forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.section === name);
+        });
+
+        tableTitle.textContent = name;
+        try {
+          const data = await apiRequest("listLeads", { section: name });
+          sectionRows[name] = Array.isArray(data.leads) ? data.leads : [];
+          renderFilterButtons();
+          renderRows(sectionRows[name]);
+          renderAdminSalesPanel();
+          importStatus.textContent = "";
+        } catch (err) {
+          renderFilterButtons();
+          renderRows([]);
+          renderAdminSalesPanel();
+          importStatus.textContent = `Load failed: ${err.message}`;
+        }
+      }
+
+      function normalizeHeader(h) {
+        return String(h || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i += 1) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (ch === '"') {
+            if (inQuotes && next === '"') {
+              cur += '"';
+              i += 1;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            row.push(cur);
+            cur = "";
+          } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+            if (ch === "\r" && next === "\n") i += 1;
+            row.push(cur);
+            if (row.some((x) => String(x).trim() !== "")) rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        row.push(cur);
+        if (row.some((x) => String(x).trim() !== "")) rows.push(row);
+        return rows;
+      }
+
+      function toIsoDate(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+        const m = raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+        if (!m) return raw;
+        const mm = m[1].padStart(2, "0");
+        const dd = m[2].padStart(2, "0");
+        return `${m[3]}-${mm}-${dd}`;
+      }
+
+      function normalizeLangageValue(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        const match = OPTIONS.langage.find((opt) => opt && opt.toLowerCase() === raw.toLowerCase());
+        if (match) return match;
+        if (raw.toLowerCase() === "unknown") return "Unknown";
+        return raw;
+      }
+
+      function normalizeZoneValue(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        if (raw.toLowerCase() === "unknown") return "unknown";
+        const digitOnly = raw.match(/^\d+$/);
+        if (digitOnly) return `Zone ${Number(raw)}`;
+        const zoneWithNumber = raw.match(/^zone\s*(\d+)$/i);
+        if (zoneWithNumber) return `Zone ${Number(zoneWithNumber[1])}`;
+        return raw;
+      }
+
+      function csvToLeadObjects(csvText) {
+        const rows = parseCsv(csvText);
+        if (rows.length < 2) return [];
+        const headers = rows[0].map(normalizeHeader);
+        const index = (aliases) => headers.findIndex((h) => aliases.includes(h));
+        const map = {
+          serialNumber: index(["serial number", "serial no", "s no", "s.no"]),
+          date: index(["date"]),
+          customerName: index(["customer name", "customer", "name"]),
+          zone: index(["zone"]),
+          customerNumber: index(["customer number", "number", "phone", "mobile", "phone number"]),
+          assignee: index(["assignee", "assigned to", "owner"]),
+          callStatus: index(["call status"]),
+          leadStatus: index(["lead status"]),
+          service: index(["service"]),
+          notes: index(["notes", "note", "customer note", "remark", "remarks", "comment", "comments"]),
+          langage: index(["language", "langage", "lang"]),
+          proposalStatus: index(["proposal status"]),
+          nextFollowUpDate: index(["next follow up date", "next followup date"]),
+          followupStatus: index(["followup status", "follow up status"]),
+          followUpNote: index(["follow up note", "followup note"])
+        };
+
+        return rows.slice(1).map((r) => ({
+          id: crypto.randomUUID(),
+          serialNumber: map.serialNumber >= 0 ? String(r[map.serialNumber] || "").trim() : "",
+          date: toIsoDate(map.date >= 0 ? r[map.date] : ""),
+          customerName: map.customerName >= 0 ? String(r[map.customerName] || "").trim() : "",
+          zone: map.zone >= 0 ? normalizeZoneValue(r[map.zone]) : "",
+          customerNumber: map.customerNumber >= 0 ? String(r[map.customerNumber] || "").trim() : "",
+          assignee: map.assignee >= 0 ? String(r[map.assignee] || "").trim() : "",
+          langage: map.langage >= 0 ? normalizeLangageValue(r[map.langage]) : "",
+          callStatus: map.callStatus >= 0 ? String(r[map.callStatus] || "").trim() : "",
+          leadStatus: map.leadStatus >= 0 ? String(r[map.leadStatus] || "").trim() : "",
+          service: map.service >= 0 ? String(r[map.service] || "").trim() : "",
+          notes: map.notes >= 0 ? String(r[map.notes] || "").trim() : "",
+          proposalStatus: map.proposalStatus >= 0 ? String(r[map.proposalStatus] || "").trim() : "",
+          nextFollowUpDate: toIsoDate(map.nextFollowUpDate >= 0 ? r[map.nextFollowUpDate] : ""),
+          followupStatus: map.followupStatus >= 0 ? String(r[map.followupStatus] || "").trim() : "",
+          followUpNote: map.followUpNote >= 0 ? String(r[map.followUpNote] || "").trim() : ""
+        }));
+      }
+
+      async function updateRowField(rowId, field, value) {
+        const rows = sectionRows[currentSection] || [];
+        const idx = rows.findIndex((r) => r.id === rowId);
+        if (idx < 0) return;
+        rows[idx][field] = value;
+
+        if (field === "assignee") {
+          const assignee = String(value || "").trim().toLowerCase();
+          const isAssigned = assignee !== "" && assignee !== "unassigned" && assignee !== "-";
+          const status = String(rows[idx].leadStatus || "").trim().toLowerCase();
+          if (isAssigned && status === "withdrawn") {
+            rows[idx].leadStatus = "NEW";
+          }
+        }
+
+        await apiRequest("upsertLead", { section: currentSection, lead: rows[idx] });
+        if (field === "assignee" && currentUser?.role === "admin") {
+          renderAdminSalesPanel();
+        }
+      }
+
+      async function deleteLead(rowId) {
+        await apiRequest("deleteLead", { section: currentSection, leadId: rowId });
+        sectionRows[currentSection] = (sectionRows[currentSection] || []).filter((r) => r.id !== rowId);
+        renderRows(sectionRows[currentSection]);
+        renderAdminSalesPanel();
+      }
+
+      async function withdrawLead(rowId, reason) {
+        const rows = sectionRows[currentSection] || [];
+        const idx = rows.findIndex((r) => r.id === rowId);
+        if (idx < 0) return;
+        const row = rows[idx];
+        row.assignee = "Unassigned";
+        row.leadStatus = "WITHDRAWN";
+        row.followUpNote = reason ? `Withdrawn: ${reason}` : "Withdrawn";
+        await apiRequest("upsertLead", { section: currentSection, lead: row });
+      }
+
+      async function preloadAllAdminSections() {
+        if (!currentUser || currentUser.role !== "admin") return;
+        const allowed = allowedSections();
+        await Promise.all(
+          allowed.map(async (section) => {
+            if (section === currentSection) return;
+            try {
+              const data = await apiRequest("listLeads", { section });
+              sectionRows[section] = Array.isArray(data.leads) ? data.leads : [];
+            } catch {
+              // Ignore side-section loading failures in background.
+            }
+          })
+        );
+        renderAdminSalesPanel();
+      }
+
+      function setSession(user) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      }
+
+      function clearSession() {
+        localStorage.removeItem(SESSION_KEY);
+      }
+
+      function getSession() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+          return parsed && parsed.email ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
+
+      async function showApp(user) {
+        currentUser = user;
+        authWrap.classList.add("hidden");
+        appWrap.classList.remove("hidden");
+        userBadge.textContent = `${user.role.toUpperCase()} - ${user.email}`;
+        adminTools.classList.toggle("hidden", user.role !== "admin");
+        openSalesScreenBtn.classList.toggle("hidden", user.role !== "admin");
+        importStatus.textContent = "";
+        showCrmScreen();
+
+        const allowed = allowedSections();
+        currentSection = allowed[0] || "scrapmate-zone";
+        renderSectionButtons();
+        if (user.role === "admin") {
+          await refreshSalesProfiles();
+        }
+        await renderSection(currentSection);
+        renderAdminSalesPanel();
+        preloadAllAdminSections();
+      }
+
+      function showLogin() {
+        currentUser = null;
+        appWrap.classList.add("hidden");
+        authWrap.classList.remove("hidden");
+        authError.textContent = "";
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const password = document.getElementById("password").value;
+
+        try {
+          const data = await apiRequest("login", { email, password });
+          setSession(data.user);
+          await showApp(data.user);
+        } catch (err) {
+          authError.textContent = err.message || "Invalid email or password.";
+          return;
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        clearSession();
+        showLogin();
+      });
+
+      addLeadBtn.addEventListener("click", () => {
+        if (!currentUser || currentUser.role !== "admin") return;
+        csvUploadInput.click();
+      });
+
+      openSalesScreenBtn.addEventListener("click", () => {
+        showSalesScreen();
+      });
+
+      backToCrmBtn.addEventListener("click", () => {
+        showCrmScreen();
+      });
+
+      csvUploadInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const leads = csvToLeadObjects(text).filter((x) => x.customerName || x.customerNumber);
+          if (!leads.length) {
+            importStatus.textContent = "No valid rows found in CSV.";
+            return;
+          }
+          const result = await apiRequest("importLeads", { section: currentSection, leads });
+          await renderSection(currentSection);
+          const imported =
+            typeof result?.imported === "number" ? result.imported : leads.length;
+          const skipped =
+            typeof result?.skipped === "number" ? result.skipped : Math.max(leads.length - imported, 0);
+          importStatus.textContent =
+            skipped > 0
+              ? `${imported} leads imported into ${currentSection}. ${skipped} skipped (duplicate phone in this category).`
+              : `${imported} leads imported into ${currentSection}.`;
+        } catch {
+          importStatus.textContent = "CSV import failed. Please check file format.";
+        } finally {
+          csvUploadInput.value = "";
+        }
+      });
+
+      adminSalesPanel.addEventListener("change", async (e) => {
+        const input = e.target.closest("[data-sales-name-input]");
+        if (!input) return;
+        const email = normalizeEmail(input.dataset.salesNameInput || "");
+        if (!email) return;
+        const value = String(input.value || "").trim();
+        try {
+          await apiRequest("updateSalesProfile", { email, name: value });
+          if (value) salesProfiles[email] = value;
+          else delete salesProfiles[email];
+        } catch (err) {
+          importStatus.textContent = `Name save failed: ${err.message}`;
+        }
+        renderAdminSalesPanel();
+        renderRows(sectionRows[currentSection] || []);
+      });
+
+      tableBody.addEventListener("input", (e) => {
+        const el = e.target;
+        if (!el.dataset.id || !el.dataset.field) return;
+
+        if (el.matches("textarea.cell-textarea")) {
+          el.style.height = "auto";
+          el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
+        }
+
+        if (el.dataset.field === "customerNumber") {
+          const tel = (el.value || "").replace(/[^\d+]/g, "");
+          const link = el.closest(".phone-cell")?.querySelector(".call-link");
+          if (link) {
+            link.href = tel ? `tel:${tel}` : "#";
+            link.classList.toggle("disabled", !tel);
+          }
+        }
+      });
+
+      tableBody.addEventListener("change", (e) => {
+        const el = e.target;
+        if (!el.dataset.id || !el.dataset.field) return;
+        updateRowField(el.dataset.id, el.dataset.field, el.value).catch((err) => {
+          importStatus.textContent = `Save failed: ${err.message}`;
+        });
+        if (el.matches("select.cell-select")) themeSelect(el, el.value);
+      });
+
+      tableBody.addEventListener("click", (e) => {
+        const selfBtn = e.target.closest("[data-self-assign-id]");
+        if (selfBtn) {
+          if (!currentUser || currentUser.role === "admin") return;
+          const rowId = selfBtn.dataset.selfAssignId;
+          if (!rowId) return;
+          updateRowField(rowId, "assignee", currentUser.email)
+            .then(() => renderSection(currentSection))
+            .catch((err) => {
+              importStatus.textContent = `Assign failed: ${err.message}`;
+            });
+          return;
+        }
+
+        const withdrawBtn = e.target.closest("[data-withdraw-id]");
+        if (withdrawBtn) {
+          if (!currentUser || currentUser.role === "admin") return;
+          const rowId = withdrawBtn.dataset.withdrawId;
+          if (!rowId) return;
+          const reason = prompt("Why are you withdrawing this lead? (example: Language is Malayalam, I don't know Malayalam)");
+          if (reason === null) return;
+          const finalReason = String(reason || "").trim();
+          if (!finalReason) {
+            importStatus.textContent = "Withdrawal reason is required.";
+            return;
+          }
+          withdrawLead(rowId, finalReason)
+            .then(() => renderSection(currentSection))
+            .catch((err) => {
+              importStatus.textContent = `Withdraw failed: ${err.message}`;
+            });
+          return;
+        }
+
+        const btn = e.target.closest("[data-delete-id]");
+        if (!btn) return;
+        if (!currentUser || currentUser.role !== "admin") return;
+        const rowId = btn.dataset.deleteId;
+        if (!rowId) return;
+        if (!confirm("Delete this lead?")) return;
+        deleteLead(rowId).catch((err) => {
+          importStatus.textContent = `Delete failed: ${err.message}`;
+        });
+      });
+
+      leadFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter || "all";
+        renderFilterButtons();
+        renderRows(sectionRows[currentSection] || []);
+      });
+
+      async function tryUrlLogin() {
+        const params = new URLSearchParams(window.location.search || "");
+        const email = String(params.get("email") || params.get("mail") || "")
+          .trim()
+          .toLowerCase();
+        const password = String(params.get("password") || "");
+        if (!email || !password) return false;
+
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        if (emailInput) emailInput.value = email;
+        if (passwordInput) passwordInput.value = password;
+
+        const data = await apiRequest("login", { email, password });
+        setSession(data.user);
+        await showApp(data.user);
+
+        // Remove only credential params and keep any other query params.
+        const cleanedParams = new URLSearchParams(window.location.search || "");
+        cleanedParams.delete("mail");
+        cleanedParams.delete("email");
+        cleanedParams.delete("password");
+        const search = cleanedParams.toString();
+        const clean = `${window.location.origin}${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash || ""}`;
+        window.history.replaceState({}, document.title, clean);
+        return true;
+      }
+
+      (async () => {
+        const session = getSession();
+        if (session) {
+          await showApp(session).catch(() => showLogin());
+          return;
+        }
+
+        try {
+          const ok = await tryUrlLogin();
+          if (!ok) showLogin();
+        } catch (err) {
+          authError.textContent = err.message || "Invalid email or password.";
+          showLogin();
+        }
+      })();
+    </script>
+  </body>
+</html>
